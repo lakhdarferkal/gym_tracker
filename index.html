@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gym Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🏋️ Gym Tracker</h1>
+    </header>
+
+    <main>
+        <!-- LOG SESSION VIEW -->
+        <section id="log-view" class="view active">
+            <div class="card">
+                <h2>Log Exercise</h2>
+                <label for="date">Date</label>
+                <input type="date" id="date" required>
+
+                <label for="exercise">Exercise Name</label>
+                <input type="text" id="exercise" placeholder="e.g., Bench Press" required>
+
+                <label>Sets (Weight & Reps)</label>
+                <div id="sets-wrapper">
+                    <!-- Set rows will be injected here -->
+                </div>
+                
+                <button class="btn-secondary" onclick="addSetRow()">+ Add Set</button>
+                <button class="btn-primary" onclick="saveExercise()">Save Exercise</button>
+            </div>
+
+            <div class="card">
+                <h2>Today's Session</h2>
+                <div id="today-log"></div>
+            </div>
+        </section>
+
+        <!-- MONTHLY REPORT VIEW -->
+        <section id="report-view" class="view">
+            <div class="card">
+                <h2>Monthly Report</h2>
+                <input type="month" id="report-month" onchange="generateReport()">
+                
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-title">Workouts</span>
+                        <span class="stat-value" id="stat-workouts">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-title">Total Volume (kg)</span>
+                        <span class="stat-value" id="stat-volume">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-title">Total Sets</span>
+                        <span class="stat-value" id="stat-sets">0</span>
+                    </div>
+                </div>
+
+                <div id="monthly-breakdown">
+                    <!-- Monthly log will appear here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="switchTab('log')">📋 Log</button>
+        <button class="nav-item" onclick="switchTab('report')">📊 Report</button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
